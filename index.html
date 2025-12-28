@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en" class="bg-black">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Arke Chat</title>
+
+    <!-- PWA Primary Meta Tags -->
+    <meta name="theme-color" content="#0b0b0b">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Arke Chat">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="Arke Chat">
+    <meta name="msapplication-TileColor" content="#0a0a0a">
+
+    <!-- App Icons -->
+    <link rel="apple-touch-icon" href="/arke-192.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/arke-192.png">
+    <link rel="manifest" href="/manifest.json">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --safe-top: env(safe-area-inset-top);
+            --safe-bottom: env(safe-area-inset-bottom);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #000000;
+            color: #e5e5e5;
+            overscroll-behavior-y: none;
+            /* Disables pull-to-refresh pull */
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+            /* Prevents accidental selection of UI elements */
+        }
+
+        .mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Custom scrollbar-less look */
+        ::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* Mobile Safe Areas */
+        .safe-top {
+            padding-top: var(--safe-top);
+        }
+
+        .safe-bottom {
+            padding-bottom: var(--safe-bottom);
+        }
+
+        /* Message text should be selectable for copy-pasting fingerprints/keys */
+        .selectable {
+            user-select: text;
+        }
+
+        /* Prevent bounce on scroll containers while allowing smooth scroll */
+        .no-bounce {
+            overscroll-behavior: contain;
+        }
+    </style>
+    <script type="importmap">
+{
+  "imports": {
+    "lucide-react": "https://esm.sh/lucide-react@^0.562.0",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3"
+  }
+}
+</script>
+    <link rel="stylesheet" href="./index.css">
+</head>
+
+<body class="h-screen w-screen overflow-hidden fixed inset-0">
+    <div id="root" class="h-full w-full"></div>
+    <script>
+        if ("serviceWorker" in navigator) {
+            navigator.serviceWorker.register("/sw.js");
+        }
+    </script>
+    <script type="module" src="./index.tsx"></script>
+</body>
+
+</html>

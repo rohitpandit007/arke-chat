@@ -1,0 +1,5 @@
+{
+  "name": "Arke Cryptography - Privacy-First Chat",
+  "description": "A mobile-first, end-to-end encrypted messaging service using X25519/P-256 key exchange and AES-GCM for absolute privacy. No plaintext messages ever touch the server.",
+  "requestFramePermissions": []
+}
